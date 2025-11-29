@@ -1,0 +1,85 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="unit3.css">
+  <style>
+    input,select,textarea,button{
+      padding: 10px;
+      margin: 5px;
+      border: 1px solid black;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    input:focus,textarea:focus,select:fouce{
+      border-color: blue;
+      outline: none;
+    }
+    button:hower{
+         background-color: black;
+         color: red;
+         cursor: pointer;
+    }
+    ::placeholder{
+      color: grey;
+      font-style: italic;
+    }
+  </style>
+      <script>
+        function showMessage(){
+        alert ("Hello This is from the HEAD saction");
+        }
+      </script>
+</head>
+<body>
+      <h2>Click the button below:</h2>
+      <button onclick="showMessage()">Click Me</button>
+      Document.write("Hello! this message is written by javascript inside the body");
+
+  </body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  
+</body>from pptx import Presentation
+from pptx.util import Inches, Pt
+
+# Create a new PowerPoint presentation
+prs = Presentation()
+
+slides_content = [
+    ("Effective Time Management", "Name: \nClass: \nDate:"),
+    ("Introduction", "• Time management means using your time wisely.\n• It helps you finish work on time and reduce stress.\n• “Time is money” once lost, it never comes back!"),
+    ("Why Time Management is Important", "• Helps in achieving goals faster\n• Reduces last-minute stress\n• Improves productivity\n• Brings balance between work and rest"),
+    ("Common Time Wasters", "• Using mobile or social media too much\n• Procrastination (delaying work)\n• Lack of planning\n• Multitasking without focus"),
+    ("Techniques for Effective Time Management", "• Make a To-Do List every morning\n• Set Priorities  do important tasks first\n• Use a Planner or Calendar\n• Take short breaks to stay fresh"),
+    ("The 4D Rule", "1. Do it  If its important, do it now\n2. Delay it If it can wait, schedule it\n3. Delegate it If someone else can do it, assign\n4. Delete it Remove unimportant tasks"),
+    ("Benefits of Good Time Management", "• Better focus and concentration\n• More free time for hobbies\n• Increased confidence\n• Improved academic and work performance"),
+    ("Conclusion", "• Manage your time, dont let time manage you!\n• Small steps daily lead to success.\n• “The key is not in spending time, but in investing it.”")
+]
+
+# Add slides
+for title, content in slides_content:
+    slide = prs.slides.add_slide(prs.slide_layouts[1])
+    slide.shapes.title.text = title
+    slide.placeholders[1].text = content
+
+# Save presentation
+pptx_path = "/mnt/data/Effective_Time_Management_PPT.pptx"
+prs.save(pptx_path)
+
+pptx_path
+
+</html>
